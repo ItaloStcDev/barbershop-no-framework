@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Barbeiro — Salão 2 Irmãos</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="admin.html" class="brand">Salão 2 Irmãos <span class="admin-tag">Admin</span></a>
+      <nav class="nav-group">
+        <a href="index.html" class="nav-link">Ver Vitrine</a>
+        <button type="button" id="btn-logout" class="btn-sair">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="page-head">
+      <h1 class="title">Painel de Gestão</h1>
+      <p id="admin-greeting" class="subtitle">Verificando permissões...</p>
+    </div>
+
+    <div class="admin-tabs">
+      <button type="button" id="nav-tab-agenda" class="admin-tab-btn ativo">Agenda do Dia</button>
+      <button type="button" id="nav-tab-servicos" class="admin-tab-btn">Catálogo de Serviços</button>
+      <button type="button" id="nav-tab-horarios" class="admin-tab-btn">Horários do Salão</button>
+    </div>
+
+    <!-- ABA 1: AGENDA DO DIA -->
+    <section id="section-agenda">
+      <div class="admin-topbar">
+        <h2 class="section-heading">Horários Marcados</h2>
+        <div class="admin-controls">
+          <input type="date" id="admin-date" />
+          <button type="button" id="btn-hoje" class="btn-hoje">Hoje</button>
+        </div>
+      </div>
+
+      <section id="summary-bar" class="summary-grid" style="display: none;">
+        <div class="summary-card">
+          <span class="summary-label">Total no dia</span>
+          <strong id="stat-total" class="summary-value">0</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Pendentes / Confirmados</span>
+          <strong id="stat-ativos" class="summary-value">0</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Faturamento Estimado</span>
+          <strong id="stat-receita" class="summary-value">R$ 0,00</strong>
+        </div>
+      </section>
+
+      <p id="admin-status" class="status">Carregando agenda...</p>
+      <div id="admin-list" class="appointments-list"></div>
+    </section>
+
+    <!-- ABA 2: CATÁLOGO DE SERVIÇOS -->
+    <section id="section-servicos" style="display: none;">
+      <div class="booking-card" style="margin-bottom: 1.5rem;">
+        <h2 id="service-form-title" class="section-heading" style="margin-bottom: 1rem;">
+          Cadastrar Novo Serviço
+        </h2>
+
+        <form id="service-form" class="booking-form">
+          <div class="service-form-grid">
+            <div class="field">
+              <label for="srv-name-input">Nome do serviço</label>
+              <input type="text" id="srv-name-input" required placeholder="Ex: Corte Navalhado" />
+            </div>
+
+            <div class="field">
+              <label for="srv-price-input">Preço (R$)</label>
+              <input type="number" id="srv-price-input" required min="1" step="0.01" placeholder="35.00" />
+            </div>
+
+            <div class="field">
+              <label for="srv-duration-input">Duração (minutos)</label>
+              <input type="number" id="srv-duration-input" required min="5" step="5" placeholder="30" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="srv-desc-input">Descrição (opcional)</label>
+            <input type="text" id="srv-desc-input" placeholder="Ex: Corte completo com acabamento na navalha e finalização." />
+          </div>
+
+          <p id="service-feedback" class="erro"></p>
+
+          <div class="form-actions-row">
+            <button type="submit" id="btn-save-service" class="btn-confirmar">
+              Adicionar Serviço
+            </button>
+            <button type="button" id="btn-cancel-edit" class="btn-cancelar" style="display: none;">
+              Cancelar Edição
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <h2 class="section-heading" style="margin-bottom: 1rem;">Serviços Cadastrados</h2>
+      <p id="services-admin-status" class="status">Carregando catálogo...</p>
+      <div id="services-admin-list" class="appointments-list"></div>
+    </section>
+    
+    <!-- ABA 3: HORÁRIOS DE FUNCIONAMENTO -->
+    <section id="section-horarios" style="display: none;">
+      <div class="booking-card">
+        <h2 class="section-heading" style="margin-bottom: 0.35rem;">
+          Expediente e Grade de Atendimento
+        </h2>
+        <p class="subtitle" style="margin-bottom: 1.25rem;">
+          Define os horários exibidos aos clientes na tela de agendamento.
+        </p>
+
+        <form id="hours-form" class="booking-form">
+          <div class="service-form-grid">
+            <div class="field">
+              <label for="salon-open-input">Abertura</label>
+              <input type="time" id="salon-open-input" required />
+            </div>
+
+            <div class="field">
+              <label for="salon-close-input">Fechamento</label>
+              <input type="time" id="salon-close-input" required />
+            </div>
+
+            <div class="field">
+              <label for="salon-interval-input">Intervalo da grade</label>
+              <select id="salon-interval-input" required>
+                <option value="15">A cada 15 min</option>
+                <option value="20">A cada 20 min</option>
+                <option value="30">A cada 30 min</option>
+                <option value="45">A cada 45 min</option>
+                <option value="60">A cada 60 min</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="hours-feedback" class="erro"></p>
+
+          <div>
+            <button type="submit" id="btn-save-hours" class="btn-confirmar">
+              Salvar Horários
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

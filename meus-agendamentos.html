@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meus Agendamentos — Salão 2 Irmãos</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="index.html" class="brand">Salão 2 Irmãos</a>
+      <nav class="nav-group">
+        <a href="index.html" class="nav-link">Serviços</a>
+        <a href="meus-agendamentos.html" class="nav-link">Meus Agendamentos</a>
+        <button type="button" id="btn-logout" class="btn-sair">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="page-head">
+      <h1 class="title">Meus Agendamentos</h1>
+      <p id="user-greeting" class="subtitle"></p>
+    </div>
+
+    <p id="appointments-status" class="status">Carregando seus horários...</p>
+    <div id="appointments-list" class="appointments-list"></div>
+  </main>
+
+  <script type="module" src="js/meus-agendamentos.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificando Conta — Salão 2 Irmãos</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="index.html" class="brand">Salão 2 Irmãos</a>
+      <nav class="nav-group">
+        <a href="index.html" class="nav-link">Serviços</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ESTADO 1: VERIFICAÇÃO AUTOMÁTICA APÓS RETORNO DO GOOGLE -->
+    <section id="google-loading-box" class="auth-card" style="text-align: center;">
+      <h1 class="auth-title">Verificando sua conta...</h1>
+      <p id="loading-status-text" class="auth-subtitle" style="margin-bottom: 0;">
+        Aguarde um instante enquanto validamos seu acesso.
+      </p>
+    </section>
+
+    <!-- ESTADO 2: EXIBIDO APENAS SE FOR O PRIMEIRO ACESSO (SEM WHATSAPP) -->
+    <section id="google-form-box" class="auth-card" style="display: none;">
+      <h1 class="auth-title">Complete seu cadastro</h1>
+      <p class="auth-subtitle">
+        Como é seu primeiro acesso com Google, informe seu nome e WhatsApp para o agendamento.
+      </p>
+
+      <form id="google-pre-form" class="booking-form">
+        <div class="field">
+          <label for="user-name-input">Nome de usuário</label>
+          <input
+            type="text"
+            id="user-name-input"
+            required
+            minlength="2"
+            placeholder="Ex: João Silva"
+          />
+        </div>
+
+        <div class="field">
+          <label for="user-phone-input">WhatsApp (com DDD)</label>
+          <input
+            type="tel"
+            id="user-phone-input"
+            required
+            placeholder="(75) 99999-9999"
+          />
+        </div>
+
+        <p id="google-feedback" class="erro"></p>
+
+        <button type="submit" id="btn-proceed-google" class="btn-confirmar">
+          Salvar e Continuar
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="js/cadastro-google.js"></script>
+</body>
+</html>

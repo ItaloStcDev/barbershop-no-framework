@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agendar Horário — Salão 2 Irmãos</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="index.html" class="brand">Salão 2 Irmãos</a>
+      <nav class="nav-group">
+        <a href="index.html" class="nav-link">Serviços</a>
+        <a href="meus-agendamentos.html" class="nav-link">Meus Agendamentos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <a href="index.html" class="back-link">&larr; Voltar para serviços</a>
+    <p id="loading-msg" class="status">Carregando dados do atendimento...</p>
+
+    <section id="booking-box" class="booking-card" style="display: none;">
+      <div class="service-summary">
+        <h1 id="srv-name"></h1>
+        <p id="srv-desc"></p>
+        <div class="badges">
+          <span>Duração: <strong id="srv-duration"></strong></span>
+          <span>Valor: <strong id="srv-price"></strong></span>
+        </div>
+      </div>
+
+      <form id="booking-form" class="booking-form">
+        <div class="field">
+          <label for="date-input">1. Escolha a data</label>
+          <input type="date" id="date-input" required />
+        </div>
+
+        <div class="field">
+          <label>2. Horários disponíveis</label>
+          <p id="slots-status" class="status"></p>
+          <div id="slots-grid" class="slots-grid"></div>
+        </div>
+
+        <div class="field">
+          <label for="notes-input">3. Observações (opcional)</label>
+          <textarea id="notes-input" rows="2" placeholder="Ex: Degradê na zero, barba desenhada..."></textarea>
+        </div>
+
+        <p id="form-feedback" class="erro"></p>
+
+        <button type="submit" id="btn-submit" class="btn-confirmar" disabled>
+          Confirmar Agendamento
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="js/agendar.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salão 2 Irmãos — Barbearia & Agendamento</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="index.html" class="brand">Salão 2 Irmãos</a>
+      <nav class="nav-group">
+        <a href="index.html" class="nav-link">Serviços</a>
+        <a href="meus-agendamentos.html" class="nav-link">Meus Agendamentos</a>
+        <a href="admin.html" id="nav-admin" class="nav-link nav-admin" style="display: none;">
+          Painel Barbeiro
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="page-head">
+      <h1 class="title">Nossos Serviços</h1>
+      <p class="subtitle">Escolha o atendimento e reserve seu horário sem fila.</p>
+    </div>
+
+    <p id="status-msg" class="status">Carregando serviços...</p>
+    <div id="services-grid" class="grid"></div>
+  </main>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
