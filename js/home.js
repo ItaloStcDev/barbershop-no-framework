@@ -8,9 +8,10 @@ const statusEl = document.getElementById('status-msg')
 function formatarDuracao(minutos) {
   const h = Math.floor(minutos / 60)
   const m = minutos % 60
-  if (h > 0 && m > 0) return `${h}h ${m}m`
-  if (h > 0) return `${h}h`
-  return `${m}m`
+  if (h > 0 && m > 0) return `${h} horas ${m} minutos`
+  if (h > 0 && h < 2) return `${h} hora`
+  if (h >= 2) return `${h} horas`
+  return `${m} minutos`
 }
 
 function formatarPreco(valor) {
@@ -33,7 +34,7 @@ async function iniciarVitrine() {
     statusEl.classList.add('erro')
     return
   }
-  
+
   verificarAcessoAdmin(salon.id)
 
   // 2. Busca apenas os serviços daquele salon_id
