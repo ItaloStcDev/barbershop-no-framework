@@ -19,10 +19,51 @@
   </header>
 
   <main class="main-container">
-    <div class="page-head">
-      <h1 class="title">Meus Agendamentos</h1>
-      <p id="user-greeting" class="subtitle"></p>
+    <div class="page-head profile-header-bar">
+      <div>
+        <h1 class="title">Meus Agendamentos</h1>
+        <p id="user-greeting" class="subtitle"></p>
+      </div>
+
+      <button type="button" id="btn-toggle-profile" class="btn-edit">
+        Alterar Meus Dados
+      </button>
     </div>
+
+    <!-- CARD RETRÁTIL DE EDIÇÃO DE PERFIL -->
+    <section id="profile-edit-card" class="booking-card" style="display: none; margin-bottom: 1.5rem;">
+      <h2 class="section-heading" style="margin-bottom: 1rem;">Meus Dados de Contato</h2>
+
+      <form id="profile-form" class="booking-form">
+        <div class="profile-form-grid">
+          <div class="field">
+            <label for="profile-name">Nome completo</label>
+            <input type="text" id="profile-name" required minlength="2" placeholder="Seu nome" />
+          </div>
+
+          <div class="field">
+            <label for="profile-phone">WhatsApp (com DDD)</label>
+            <input type="tel" id="profile-phone" required placeholder="(75) 99999-9999" />
+          </div>
+
+          <div class="field">
+            <label for="profile-email">E-mail da conta</label>
+            <input type="email" id="profile-email" disabled />
+          </div>
+        </div>
+
+        <p id="profile-feedback" class="erro"></p>
+
+        <div class="form-actions-row">
+          <button type="submit" id="btn-save-profile" class="btn-confirmar">
+            Salvar Alterações
+          </button>
+          <button type="button" id="btn-cancel-profile" class="btn-cancelar">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </section>
 
     <p id="appointments-status" class="status">Carregando seus horários...</p>
     <div id="appointments-list" class="appointments-list"></div>
